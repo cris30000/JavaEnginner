@@ -1,20 +1,33 @@
 import java.util.Scanner;
 
 public class Cajero {
-
     public static void main(String[] args) {
-       
-
-
         Scanner sc = new Scanner(System.in);
-        System.out.print("Subtotal de la cuenta: ");
-        double subtotal = sc.nextDouble();
-        if (subtotal >= 200000) {
-            System.out.println("Descuento VIP aplicado");
-        } else if (subtotal > 100000) {
-            System.out.println("Descuento normal aplicado");
-        } else {
-            System.out.println("Sin descuento");
-        }
+        Pedido pedido = new Pedido();
+        int opcion;
+
+        do {
+            System.out.println("\n--- CAJERO ---");
+            System.out.println("1. Nuevo pedido");
+            System.out.println("2. Cerrar caja");
+            System.out.print("Elige una opcion: ");
+            opcion = sc.nextInt();
+
+            switch (opcion) {
+                case 1:
+                    System.out.print("Subtotal: ");
+                    double subtotal = sc.nextDouble();
+                    double total = pedido.calcularTotal(subtotal, 0.10);
+                    System.out.println("Total con propina: " + total);
+                    break;
+                case 2:
+                    System.out.println("Caja cerrada");
+                    break;
+                default:
+                    System.out.println("Opcion invalida");
+            }
+        } while (opcion != 2);
+
+        sc.close();
     }
 }

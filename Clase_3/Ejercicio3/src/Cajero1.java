@@ -1,7 +1,10 @@
 import java.util.Scanner;
 
 public class Cajero1 {
-Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
         int opcion;
 
         do {
@@ -15,18 +18,24 @@ Scanner sc = new Scanner(System.in);
                 case 1:
                     System.out.print("Subtotal: ");
                     double subtotal = sc.nextDouble();
+
                     if (subtotal > 100000) {
                         System.out.println("Pedido con descuento");
                     } else {
                         System.out.println("Pedido sin descuento");
                     }
                     break;
+
                 case 2:
                     System.out.println("Caja cerrada");
                     break;
+
                 default:
                     System.out.println("Opcion invalida");
             }
+
         } while (opcion != 2);
+
+        sc.close();
     }
 }

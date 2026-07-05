@@ -43,6 +43,7 @@ public class App {
         double precio = 1990.75;
         int precioRecortado = (int) precio; /// convierte el numero en entero solamente sin decimales
         System.out.println("Casting:" + precioRecortado);
+sc.close();
 
     }
 }
